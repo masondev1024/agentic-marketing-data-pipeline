@@ -1,10 +1,11 @@
 # Working agreement
 
-- This is a mentored beginner LLM project targeting a bounded release by 2026-10-11 KST.
+- This is an evidence-bounded data and LLM service project. Each release is scoped and
+  dated in `docs/`.
 - Explain the data flow and failure mechanism before changing core behavior.
-- Distinguish assistant verification from learner execution and comprehension.
-- Deliver a working vertical slice at each milestone. Do not implement the whole curriculum
-  ahead of the learner unless they explicitly request autonomous implementation.
+- Distinguish agent-run verification from the owner's own execution and understanding.
+- Deliver a working vertical slice at each milestone. Do not build ahead of the agreed scope
+  unless the owner explicitly requests autonomous implementation.
 - Use synthetic or licensed public data. Never import private workplace incident logs.
 - Pin dependencies, model revisions, prompts, corpus and evaluation versions.
 - Never fabricate quality metrics, real users, uptime or operational experience.
