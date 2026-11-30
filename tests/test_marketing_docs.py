@@ -21,7 +21,9 @@ def test_documented_results_match_reviewed_artifacts():
 
 
 @pytest.mark.parametrize(
-    "mutation", ["missing_artifact", "altered_score", "false_promotion", "unreviewed_source"]
+    "mutation",
+    ["missing_artifact", "altered_score", "false_promotion", "learner_without_record",
+     "learner_record_altered", "unreviewed_source"],
 )
 def test_documentation_receipt_rejects_missing_or_overclaimed_evidence(tmp_path, mutation):
     for name in ("docs", "evidence", "data", "src", "scripts", "tests"):
@@ -36,6 +38,11 @@ def test_documentation_receipt_rejects_missing_or_overclaimed_evidence(tmp_path,
         content["model_summary"]["correct"] = 3
     elif mutation == "false_promotion":
         content["agent_designation"] = "production"
+    elif mutation == "learner_without_record":
+        del content["learner_execution_evidence"]
+    elif mutation == "learner_record_altered":
+        record = tmp_path / content["learner_execution_evidence"]["path"]
+        record.write_text(record.read_text().replace('"learner"', '"assistant"', 1))
     else:
         with (tmp_path / "src/llm_ops_lab/marketing/agent.py").open("a") as stream:
             stream.write("\n# unreviewed change\n")

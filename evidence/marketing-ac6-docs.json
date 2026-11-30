@@ -2,14 +2,18 @@
   "schema_version": "marketing-ac6-docs.v1",
   "acceptance_criterion": 6,
   "operator": "assistant",
-  "learner_marketing_execution_verified": false,
+  "learner_marketing_execution_verified": true,
+  "learner_execution_evidence": {
+    "path": "evidence/marketing-learner-run-20261130.json",
+    "sha256": "7c117d839f040e3d98b297fddeabdbdad9dd095e04e57d3f6efe631fafcd6902"
+  },
   "aws": "optional_design_only_not_provisioned",
   "agent_designation": "experimental",
   "project_verdict": "local_required_verification_passed_agent_experimental",
   "authority": [
     {
       "path": "AGENTS.md",
-      "sha256": "63036953077de5f1bc6561fcd235dca12237a4308c462ec4d8543bd0f3df6731"
+      "sha256": "b96918075e7e65a43cc7368686e8d318b8b34ffe1f4839f02d36ca0469474d4b"
     },
     {
       "path": "work/marketing-aws-implementation-brief.md",
@@ -153,7 +157,7 @@
     "data/marketing/v1/acceptance-freeze.json": "38ca9dc922588ada7fbb101e2f730ba9ec2225f97895b1fe530aa72c15c2c6f0",
     "data/marketing/v1/acceptance.json": "abb92bfa733e623f79d5185846f95adf9343cf29e58c05314612b2d821001c57",
     "data/marketing/v1/contract.json": "c842df960f5b0d3f3b06e218dd9920447c545814c07a2160ddf109e4dd563955",
-    "docs/marketing/README.md": "10a0bde7cb44ba6e5478e58005da2ba8c58adb930e2338be8a105182fe6e7b10",
+    "docs/marketing/README.md": "a3103b2125b264eca5db4c24ead7a4ac46ab1e8545d7e1aa35ed44895336d52d",
     "docs/marketing/acceptance-report.md": "e06b5f4c65691a9c7a990b388a08a4dec0967083c4c2ee3e974f2f226efe7d47",
     "docs/marketing/architecture.md": "14fc6fffdb4fdd78ee98dfcec63f762d4a2a840ef12a9f9c19837c78f1c4a8fc",
     "docs/marketing/aws-migration.md": "93c561b34031674980de0e51113b05edda70c2b95fd2ad30605f6540a8ca96c8",
@@ -162,8 +166,8 @@
     "docs/marketing/graph-recovery.md": "77b4414ec6b0d59878e1991e601425afcb427408ab8eccb8780f4faefce355e2",
     "docs/marketing/model-experiment.md": "5157ef4188f0520aa5de7d7a1da5447f1577b3f72212b16e725ddfb1a39503ee",
     "docs/marketing/operations.md": "a65f356e9194e0dc14544de10229a42a22760984a37d3b294a82e26780a22f9c",
-    "docs/marketing/portfolio.md": "e019bc5aaee6af1677eaa7a4f365fa4c2df5a5bb7db1947db18366eb649cfe21",
-    "docs/marketing/results.md": "e0917fb09f43cbd3438b3072a59581e54481b3bce5acab55222a56331c894508",
+    "docs/marketing/portfolio.md": "8b17380f66a84ea6526b83bce455b09145f7626a9b6ef3417148461e2e766d10",
+    "docs/marketing/results.md": "28d8109d27ad2ac2a123a97359af81dc41d4b48e840d5d226a9c11bc50777ea6",
     "docs/status.md": "c72a85b30a18dd4975ff14b88e6d0b57c751ba9b389ee13acb85877f825f0803",
     "evidence/marketing-ac2-data-product.json": "2ebe930483d2dfa6a1a1fcaf9f23f1628bad0e20ff03e933cfb6c4547f6bcdf5",
     "evidence/marketing-ac2-verification.json": "95b1f12e1d215d8435610414c76355247ad6df2881afdfadc194afdb561e5457",
@@ -171,8 +175,8 @@
     "evidence/marketing-ac4-experiment.json": "cda532af2cd0c1d4487a3eed4e1ca26e212c7641d65c6e1bf6e993e214889db4",
     "evidence/marketing-ac4-verification.json": "7f59709ab305d28803de1f30d856f3a2be01b3107d8ae7e9c088521463d25f4d",
     "evidence/marketing-ac5-recovery.json": "2255fab6713bf7ec9bf19c1741d39e12b400cb83cf2b53e36dcd75f39482b780",
-    "scripts/check_marketing_docs.py": "db528e9f57e92f7c07182af535e4b9771c24baa937cbfa95f36ee28a107c3b89",
-    "tests/test_marketing_docs.py": "e023007b5c960e56de6b49cfb1cfbff00f11aca286c4b8e7b55a204a8a92b79b",
+    "scripts/check_marketing_docs.py": "b0df25a2337dd9e166a59e259234d6e9c818b174e21e40c55261a76db8bb4c64",
+    "tests/test_marketing_docs.py": "ca85b207e1985a5c7a759e0a9d0756e604f9b145355597e3142da5e9e31570dc",
     "scripts/verify_marketing_ac6.py": "ad99cee3e6498f2b6edeb0b9ab8572f8dc07d75f66e00bf275c6ca6235e68df0"
   },
   "model_source_comparison": {
@@ -304,6 +308,40 @@
       "current_sha256": "210cb7f6f49f60e333451b020b940bcd5546abc1832d25faa08a55da448d9976",
       "independent_review_reference": "evidence/olist-semantics-20261018/review.json",
       "historical_receipt": "evidence/marketing-ac6-docs-before-rdf-semantics.json",
+      "historical_model_results_unchanged": true
+    },
+    {
+      "date": "2026-11-30",
+      "operator": "assistant",
+      "scope": "Recorded the repository owner's own fresh-clone test run and documented walkthrough, accepted a true learner flag only with that hash-pinned record, and updated the statements about who ran what. No model inference was rerun.",
+      "learner_execution_evidence": "evidence/marketing-learner-run-20261130.json",
+      "changed": {
+        "docs/marketing/README.md": {
+          "previous_sha256": "10a0bde7cb44ba6e5478e58005da2ba8c58adb930e2338be8a105182fe6e7b10",
+          "current_sha256": "a3103b2125b264eca5db4c24ead7a4ac46ab1e8545d7e1aa35ed44895336d52d"
+        },
+        "docs/marketing/portfolio.md": {
+          "previous_sha256": "e019bc5aaee6af1677eaa7a4f365fa4c2df5a5bb7db1947db18366eb649cfe21",
+          "current_sha256": "8b17380f66a84ea6526b83bce455b09145f7626a9b6ef3417148461e2e766d10"
+        },
+        "docs/marketing/results.md": {
+          "previous_sha256": "e0917fb09f43cbd3438b3072a59581e54481b3bce5acab55222a56331c894508",
+          "current_sha256": "28d8109d27ad2ac2a123a97359af81dc41d4b48e840d5d226a9c11bc50777ea6"
+        },
+        "scripts/check_marketing_docs.py": {
+          "previous_sha256": "db528e9f57e92f7c07182af535e4b9771c24baa937cbfa95f36ee28a107c3b89",
+          "current_sha256": "b0df25a2337dd9e166a59e259234d6e9c818b174e21e40c55261a76db8bb4c64"
+        },
+        "tests/test_marketing_docs.py": {
+          "previous_sha256": "e023007b5c960e56de6b49cfb1cfbff00f11aca286c4b8e7b55a204a8a92b79b",
+          "current_sha256": "ca85b207e1985a5c7a759e0a9d0756e604f9b145355597e3142da5e9e31570dc"
+        },
+        "AGENTS.md": {
+          "previous_sha256": "63036953077de5f1bc6561fcd235dca12237a4308c462ec4d8543bd0f3df6731",
+          "current_sha256": "b96918075e7e65a43cc7368686e8d318b8b34ffe1f4839f02d36ca0469474d4b"
+        }
+      },
+      "historical_receipt": "evidence/marketing-ac6-docs-before-learner-run.json",
       "historical_model_results_unchanged": true
     }
   ],

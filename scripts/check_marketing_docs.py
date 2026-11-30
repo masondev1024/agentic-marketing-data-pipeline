@@ -31,10 +31,36 @@ def checked_path(root, name):
     return path
 
 
+def check_learner_execution(root, receipt):
+    """Accept a true learner flag only with a hash-pinned record of the learner's own run."""
+    verified = receipt["learner_marketing_execution_verified"]
+    require(isinstance(verified, bool), "learner flag must be boolean")
+    reference = receipt.get("learner_execution_evidence")
+    if not verified:
+        require(reference is None, "unclaimed learner evidence")
+        return
+    require(isinstance(reference, dict), "learner overclaim")
+    path = checked_path(root, reference["path"])
+    require(digest(path) == reference["sha256"], "learner evidence changed")
+    record = json.loads(path.read_text())
+    require(record["operator"] == "learner", "learner overclaim")
+    require(record["model_inference_rerun"] is False, "learner inference overclaim")
+    require(record["pytest"]["failed"] == 0 and record["pytest"]["passed"] > 0,
+            "learner test run did not pass")
+    walkthrough = record["walkthrough"]
+    start, review = walkthrough["start"], walkthrough["review"]
+    require(start["pending_review"] is True and review["decision"] == "reject",
+            "learner walkthrough did not reach the reviewed rejection")
+    require(all(review[key] == start[key] for key in ("binding", "session", "result")),
+            "learner walkthrough state changed during review")
+    require(walkthrough["build"]["snapshot_id"] == start["binding"]["scope"]["snapshot_id"],
+            "learner walkthrough snapshot mismatch")
+
+
 def validate(root=ROOT):
     receipt = read_json(root, RECEIPT)
     require(receipt["operator"] == "assistant", "actor mismatch")
-    require(receipt["learner_marketing_execution_verified"] is False, "learner overclaim")
+    check_learner_execution(root, receipt)
     require(receipt["aws"] == "optional_design_only_not_provisioned", "AWS overclaim")
     require(receipt["agent_designation"] == "experimental", "promotion overclaim")
     require([d["number"] for d in receipt["deliverables"]] == list(range(1, 8)),
